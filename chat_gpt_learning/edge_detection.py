@@ -1,5 +1,3 @@
-from os import path
-
 import cv2 as cv
 import numpy as np
 import os
@@ -19,13 +17,17 @@ edges_100_200 = cv.Canny(blur, 100, 200)
 edges_150_250 = cv.Canny(blur, 150, 250)
 
 # Automatic thresholds based on the image's median brightness
+
+
 def auto_canny(image, sigma=0.33):
     v = np.median(image)
     low = int(max(0, (1.0 - sigma) * v))
     high = int(min(255, (1.0 + sigma) * v))
     return cv.Canny(image, low, high)
 
+
 edges_auto = auto_canny(blur)
+
 
 cv.imshow("edges_50_150", edges_50_150)
 cv.imshow("edges_100_200", edges_100_200)

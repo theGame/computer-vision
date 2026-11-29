@@ -1,6 +1,6 @@
 import cv2 as cv
-import numpy as np
 import os
+
 
 def denoise_image(image, method='gaussian'):
     if method == 'gaussian':
@@ -11,6 +11,7 @@ def denoise_image(image, method='gaussian'):
         return cv.bilateralFilter(image, 9, 75, 75)
     else:
         raise ValueError(f"Unknown denoising method: {method}")
+
 
 def add_contours_to_image(image, filter_type=None):
     # 1. Binarize (Otsu picks the threshold automatically)
@@ -26,8 +27,10 @@ def add_contours_to_image(image, filter_type=None):
     print(f"{len(contours)} contours. Filter type: {filter_type if filter_type else 'None'}")
     return contour_image
 
+
 def show_image(title, image):
     cv.imshow(title, image)
+
 
 path = os.path.dirname(os.path.abspath(__file__))
 
@@ -57,4 +60,3 @@ show_image('Contours on Bilateral Filtered Image', contour_bilat)
 
 cv.waitKey(0)
 cv.destroyAllWindows()
-

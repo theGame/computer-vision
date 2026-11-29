@@ -1,7 +1,7 @@
 import cv2 as cv
 import os
 
-current_path  = os.path.dirname(os.path.abspath(__file__))
+current_path = os.path.dirname(os.path.abspath(__file__))
 
 # Load an image from file
 image = cv.imread(os.path.join(current_path, "images", 'image.png'))

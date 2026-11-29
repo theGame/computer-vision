@@ -1,5 +1,5 @@
 
-# load library 
+# load library
 import cv2 as cv
 import os
 
